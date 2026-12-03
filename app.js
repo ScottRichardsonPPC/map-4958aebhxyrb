@@ -816,6 +816,9 @@
     return best.d <= rM ? best : null;
   }
 
+  function fuelTxt(f) {
+    return (f.fu && f.fu.length === 2) ? `fuel ${f.fu[0].toFixed(1)} gal (${f.fu[1].toFixed(1)} gal/hr)` : '';
+  }
   function flightPopupHtml(f) {
     const st = f.st, mi = st.dist / MI, durH = (st.t1 - st.t0) / 3600;
     const dur = durH >= 1 ? `${durH.toFixed(1)} h` : `${Math.max(1, Math.round((st.t1 - st.t0) / 60))} min`;
@@ -826,7 +829,7 @@
         f.ph.map(p => fbLink(p.u, `${fmtDate(p.pd)}`) + ` (${p.n} photo${p.n > 1 ? 's' : ''})`).join(' · ') + '</div>';
     }
     const withPax = paxNames(f).length ? `<br>with ${fmtPax(paxNames(f))}` : '';
-    return `<div class="flight-pop"><b>${fmtDate(f.d)}</b> ${shareFlightBtn(f)}<br>${fmtTime(st.t0)} – ${fmtTime(st.t1)} ET · ${dur} · ${mi.toFixed(1)} mi${ht}<br>${esc(f.ac)} · ${esc(f.n)}${withPax}${vidsHtml(f)}${ph}</div>`;
+    return `<div class="flight-pop"><b>${fmtDate(f.d)}</b> ${shareFlightBtn(f)}<br>${fmtTime(st.t0)} – ${fmtTime(st.t1)} ET · ${dur} · ${mi.toFixed(1)} mi${ht}${fuelTxt(f) ? ' · ' + fuelTxt(f) : ''}<br>${esc(f.ac)} · ${esc(f.n)}${withPax}${vidsHtml(f)}${ph}</div>`;
   }
 
   function setPick(la, lo, fit) {
@@ -1205,7 +1208,7 @@
         <div class="r2">${esc(f.ac)} · ${esc(f.n)}</div>${paxLine(f)}${vids}${ph}`;
     }
     return `<div class="r1"><span>${fmtDate(f.d)}</span><span>${mi} ${shareFlightBtn(f)}</span></div>
-      <div class="r2">${fmtTime(st.t0)} – ${fmtTime(st.t1)} ET · ${dur}${htF ? ' · ' + htF : ''}</div>
+      <div class="r2">${fmtTime(st.t0)} – ${fmtTime(st.t1)} ET · ${dur}${htF ? ' · ' + htF : ''}${fuelTxt(f) ? ' · ' + fuelTxt(f) : ''}</div>
       <div class="r2">${esc(f.ac)} · ${esc(f.n)}</div>${paxLine(f)}${vids}${ph}`;
   }
   function presentFlights(flights, status, opts) {
